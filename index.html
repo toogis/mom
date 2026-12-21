@@ -163,6 +163,10 @@ h2{font-weight:600}h3{font-weight:600}.rule b{font-weight:500}.lb{color:var(--di
 #ihm hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 @media(max-width:600px){#ihm{left:0;right:0;width:auto}}
 #souv .cl.open,#aug .cl.open,.cl.open{-webkit-line-clamp:unset;line-clamp:unset;display:block;overflow:visible}
+/* Phone: hero tabs sit at the top, under the pinned offer search, instead of at the bottom */
+@media(max-width:959px){body{padding-bottom:24px}main{display:flex;flex-direction:column}#side{display:contents}
+ #tabs{order:-1;position:sticky;left:auto;right:auto;bottom:auto;top:var(--tabtop,0px);z-index:35;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:2px 0 14px;box-shadow:0 6px 14px #0007}
+ #tabs button{min-height:44px;padding:8px 2px;font-size:15px}}
 #imp,#v-items .imp,.pic{display:none!important}#od{margin-bottom:18px}.odr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.odr input{flex:1 1 220px;min-width:0;height:48px;font-size:17px}.odr button{min-height:48px}.fid2{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fid2 input{height:40px;width:14em;max-width:100%;font-size:16px}.odr .sec{background:none}
 </style>
 <dialog id="dlg" aria-label="Choose hero"><div class="hd"><input id="hq" type="search" placeholder="Find a hero" aria-label="Find a hero"><button id="hc">Close</button></div><div class="seg2 hs" role="group" aria-label="Sort heroes"><button data-hs="az">A–Z</button><button data-hs="wr">Win rate</button></div><p class="dim hsn">Win rate: share of runs won at difficulty 5 and up. Average 26%.</p><div id="hl" role="listbox" aria-label="Heroes"></div></dialog>
@@ -441,7 +445,7 @@ function cands(q){q=nz(q);const b=B(),T=target(),o=[],rank=(a,i)=>{const k=a.fin
   o.push({s,n:src[i][0],t:k,d:k+'. '+src[i][1],v:r?`Ranked ${r[0]} of ${a.length} for ${H().n}, ${r[1]}% of winners`:`No winning ${H().n} run in the data had it`,r2:'',i:'',sv:k==='Souvenir'&&D.SV[i]?i:'',ctx})}
  return o.sort((x,y)=>y.s-x.s)}
 const ctxH=x=>x.ctx.map(c=>`<p class="ctx">${E(c)}</p>`).join('');
-const stick=()=>{const hd=document.querySelector('header'),c=document.querySelector('.chk');if(hd&&c)document.documentElement.style.setProperty('--st',-(c.getBoundingClientRect().top-hd.getBoundingClientRect().top)+'px')};addEventListener('resize',stick);addEventListener('load',stick);setTimeout(stick,300);
+const stick=()=>{const hd=document.querySelector('header'),c=document.querySelector('.chk');if(!hd||!c)return;const off=c.getBoundingClientRect().top-hd.getBoundingClientRect().top;document.documentElement.style.setProperty('--st',-off+'px');document.documentElement.style.setProperty('--tabtop',(hd.offsetHeight-off)+'px')};addEventListener('resize',stick);addEventListener('load',stick);setTimeout(stick,300);
 function check(){const raw=$('q').value.trim().toLowerCase();$('res').hidden=raw.length<2;if(raw.length<2)return;
  const terms=raw.split(/\s*(?:,|\bvs\.?\s|\+|\/)\s*/).map(t=>t.trim()).filter(t=>t.length>=2);
  if(terms.length>=2){const C=terms.map(t=>cands(t)),ty=['Souvenir','Item','Augment'].map(t=>[t,C.filter(c=>c.some(x=>x.t===t)).length]).sort((a,b)=>b[1]-a[1])[0][0],P=terms.map((t,n)=>[t,C[n].find(x=>x.t===ty)||C[n][0]]),got=P.filter(p=>p[1]).sort((a,b)=>b[1].s-a[1].s),same=new Set(got.map(p=>p[1].t)).size===1,lead=same&&got.length>1&&got[0][1].s>got[1][1].s;
