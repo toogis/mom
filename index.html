@@ -338,7 +338,7 @@ function odUI(){const o=$('od');if(!o||o.dataset.on)return;o.dataset.on=1;o.inne
 const odMsg=t=>{const m=$('odm');if(m)m.textContent=t};
 async function odSync(force){const id=String(S.fid||'').trim();if(!/^\d{3,12}$/.test(id))return;let last=0;try{last=+localStorage.getItem('mw-od-'+id)||0}catch(e){}if(!force&&Date.now()-last<6e5)return;
  odMsg('Loading your matches from OpenDota…');
- try{const L=await (await fetch(`https://api.opendota.com/api/players/${id}/matches?game_mode=19&limit=60`)).json();if(!Array.isArray(L))throw 0;
+ try{const g=u=>fetch(u).then(r=>r.json()).catch(()=>[]),[A,B]=await Promise.all([g(`https://api.opendota.com/api/players/${id}/recentMatches`),g(`https://api.opendota.com/api/players/${id}/matches?limit=100`)]);if(!Array.isArray(A)&&!Array.isArray(B))throw 0;const seenM=new Set(),L=[...(Array.isArray(A)?A:[]),...(Array.isArray(B)?B:[])].filter(m=>m.game_mode===19&&!seenM.has(m.match_id)&&seenM.add(m.match_id));
   const have=new Set(runs.map(r=>r.match)),todo=L.filter(m=>!have.has(m.match_id));let n=0;
   for(const m of todo){odMsg(`Loading match ${n+1} of ${todo.length}…`);const d=await (await fetch(`https://api.opendota.com/api/matches/${m.match_id}`)).json(),me=(d.players||[]).find(p=>String(p.account_id)===id);
    if(me){const ids=[0,1,2,3,4,5].map(k=>me['item_'+k]).concat([0,1,2].map(k=>me['backpack_'+k])).filter(Boolean);
