@@ -162,6 +162,7 @@ h2{font-weight:600}h3{font-weight:600}.rule b{font-weight:500}.lb{color:var(--di
 #ihm .gl{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:10px 12px 4px}
 #ihm hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
 @media(max-width:600px){#ihm{left:0;right:0;width:auto}}
+#souv .cl.open,#aug .cl.open,.cl.open{-webkit-line-clamp:unset;line-clamp:unset;display:block;overflow:visible}
 #imp,#v-items .imp,.pic{display:none!important}#od{margin-bottom:18px}.odr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.odr input{flex:1 1 220px;min-width:0;height:48px;font-size:17px}.odr button{min-height:48px}.odr .sec{background:none}
 </style>
 <dialog id="dlg" aria-label="Choose hero"><div class="hd"><input id="hq" type="search" placeholder="Find a hero" aria-label="Find a hero"><button id="hc">Close</button></div><div class="seg2 hs" role="group" aria-label="Sort heroes"><button data-hs="az">A–Z</button><button data-hs="wr">Win rate</button></div><p class="dim hsn">Win rate: share of runs won at difficulty 5 and up. Average 26%.</p><div id="hl" role="listbox" aria-label="Heroes"></div></dialog>
@@ -454,7 +455,7 @@ $('dlg')?.addEventListener('keydown',e=>{const L=[...$('hl').querySelectorAll('b
 const clear=()=>{S.got={};S.parts={};S.souv=[];S.aug=[]};
 document.addEventListener('click',e=>{const r=e.target.closest('.rule.hx');if(r&&!e.target.closest('button,a,input')){r.classList.toggle('open');return}});
 document.addEventListener('keydown',e=>{const r=e.target.closest?.('.rule.hx');if(r&&(e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();r.classList.toggle('open')}});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;if(d.hx){const c=b.closest('.it');c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));return}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;if(b.classList.contains('more')){const c=b.parentElement.querySelector('.cl');if(c){const o=c.classList.toggle('open');b.textContent=o?'Show less':'Read all';b.setAttribute('aria-expanded',o)}return}if(d.hx){const c=b.closest('.it');c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'));return}
  const tog=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
  if(b.id==='hero'||b.id==='you'||d.mate){pick=d.mate?'mate':'me';$('hq').value='';heroes();placeDlg(b);$('dlg').showModal();$('hq').focus();$('hl').querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'});return}if(d.hs){S.hsort=d.hs;save();heroes();return}if(b.className==='more'){const o=b.previousElementSibling.classList.toggle('open');b.textContent=o?'Show less':'Read all';return}if(b.id==='hc'){$('dlg').close();return}if(b.id==='odgo'){const v=$('fid').value.trim();if(!/^\d{3,12}$/.test(v)){odMsg('A friend ID is a number of 3 to 12 digits.');return}if(v!==S.fid){runs=[];S.fid=v;save()}odSync(true);return}
  if(d.v){view=d.v;show();scrollTo(0,0);return}if(d.f){ifl=d.f;iq=$('iq').value='';items();return}if(d.s){fst=+d.s;$('fq').value='';foes();return}if(d.sv){sel=d.sv;view='souv';souvs();show();if(!b.closest('#slist')||innerWidth<960)scrollTo(0,$('sdet').getBoundingClientRect().top+scrollY-64);return}
